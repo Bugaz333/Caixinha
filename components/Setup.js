@@ -18,7 +18,7 @@ export default function Setup({ onDone }) {
       <h1>Quem é você?</h1>
       <label>Seu nome<input maxLength={30} value={name} onChange={(e) => setName(e.target.value)} /></label>
       <button className="primary" onClick={() => run('create_household', { p_name: name })}>Começar a conta do casal</button>
-      <p>Seu amor já começou? Use o código que aparece na aba Metas do celular dele(a).</p>
+      <p>Seu amor já começou? Use o código que aparece na aba Perfil do celular dele(a).</p>
       <label>Código de convite<input value={code} maxLength={8} autoCapitalize="characters" onChange={(e) => setCode(e.target.value)} /></label>
       <button className="secondary" disabled={!code.trim()} onClick={() => run('join_household', { p_code: code, p_name: name })}>Entrar com o código</button>
       {msg && <p role="alert" className="error">{msg}</p>}

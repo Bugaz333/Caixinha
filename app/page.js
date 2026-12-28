@@ -7,9 +7,10 @@ import Setup from '../components/Setup';
 import Summary from '../components/Summary';
 import History from '../components/History';
 import Goals from '../components/Goals';
+import Profile from '../components/Profile';
 import EntryForm from '../components/EntryForm';
 
-const TABS = { summary: 'Resumo', history: 'Extrato', goals: 'Metas' };
+const TABS = { summary: 'Resumo', history: 'Extrato', goals: 'Metas', profile: 'Perfil' };
 
 async function fetchItems(start, end) {
   const all = [];
@@ -85,7 +86,7 @@ function Home({ userId }) {
   const ready = data.key === start + end;
   return (
     <main>
-      {tab !== 'goals' && (
+      {(tab === 'summary' || tab === 'history') && (
         <header>
           <div className="tabs">
             {Object.entries(PERIODS).map(([k, l]) => (
@@ -100,13 +101,15 @@ function Home({ userId }) {
         </header>
       )}
 
-      {tab === 'goals'
-        ? <Goals categories={data.categories} household={data.household.id} home={data.household} code={data.household.invite_code} members={data.members} onChange={reload} />
+      {tab === 'profile'
+        ? <Profile members={data.members} userId={userId} code={data.household.invite_code} onChange={reload} />
+        : tab === 'goals'
+        ? <Goals categories={data.categories} household={data.household.id} home={data.household} onChange={reload} />
         : !ready ? <p className="empty">Carregando…</p>
         : tab === 'summary' ? <Summary period={period} categories={data.categories} items={data.items} totals={data.totals} household={data.household} members={data.members} userId={userId} />
         : <History items={data.items} categories={data.categories} members={data.members} onChange={reload} />}
 
-      <button className="fab" onClick={() => setAdding(true)}>Anotar</button>
+      {tab !== 'profile' && <button className="fab" onClick={() => setAdding(true)}>Anotar</button>}
       <nav>
         {Object.entries(TABS).map(([k, l]) => (
           <button key={k} aria-current={tab === k ? 'page' : undefined} onClick={() => setTab(k)}>{l}</button>

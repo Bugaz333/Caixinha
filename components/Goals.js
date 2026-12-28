@@ -63,7 +63,7 @@ function PigGoals({ home, onDone }) {
   );
 }
 
-export default function Goals({ categories, household, home, code, members, onChange }) {
+export default function Goals({ categories, household, home, onChange }) {
   const [editing, setEditing] = useState(null);
   const done = () => { setEditing(null); onChange(); };
 
@@ -95,12 +95,6 @@ export default function Goals({ categories, household, home, code, members, onCh
             : <button className="secondary" onClick={() => setEditing(`new-${kind}`)}>Nova categoria</button>}
         </section>
       ))}
-      <section className="account">
-        <h2>Conta do casal</h2>
-        <p>{members.map((m) => m.display_name).join(' e ')}</p>
-        {members.length < 2 && <p>Código de convite: <b className="code">{code}</b></p>}
-        <button className="link" onClick={() => supabase.auth.signOut()}>Sair</button>
-      </section>
     </>
   );
 }

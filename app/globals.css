@@ -91,3 +91,4 @@ dialog::backdrop { background: #000000b3; }
 .chart i { display: block; height: 8px; min-width: 4px; border-radius: 0 4px 4px 0; background: var(--purple); }
 .chart.other i { background: var(--lilac); }
 .chart.both i { background: #fff; }
+.logout { width: 100%; margin-top: 28px; }
