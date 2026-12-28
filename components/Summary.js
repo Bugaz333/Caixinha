@@ -1,7 +1,8 @@
 import { money } from '../lib/format';
 import Pig from './Pig';
+import SpendCharts from './SpendCharts';
 
-export default function Summary({ period, categories, items, totals, household }) {
+export default function Summary({ period, categories, items, totals, household, members, userId }) {
   const goalKey = `goal_${period}`;
   const spent = {};
   for (const t of items) spent[t.category_id] = (spent[t.category_id] || 0) + t.amount_cents;
@@ -24,6 +25,8 @@ export default function Summary({ period, categories, items, totals, household }
           <div><dt>Guardamos</dt><dd>{money(saved)}</dd></div>
         </dl>
       </section>
+
+      <SpendCharts categories={categories} items={items} members={members} userId={userId} />
 
       <h2>Reservas</h2>
       <ul className="limits">

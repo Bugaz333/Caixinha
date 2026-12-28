@@ -84,3 +84,10 @@ dialog::backdrop { background: #000000b3; }
 .pig > strong { display: block; font-size: 2.6rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
 .card { background: var(--surface); border-radius: 14px; padding: 14px; }
 @media (prefers-reduced-motion: reduce) { .stage img { animation: none; } }
+.chart { background: var(--surface); border-radius: 14px; padding: 14px; }
+.chart > strong { display: block; font-size: 1.6rem; margin-bottom: 6px; }
+.chart li { padding: 6px 0; }
+.chart div { display: flex; justify-content: space-between; gap: 8px; font-size: .92rem; margin-bottom: 4px; }
+.chart i { display: block; height: 8px; min-width: 4px; border-radius: 0 4px 4px 0; background: var(--purple); }
+.chart.other i { background: var(--lilac); }
+.chart.both i { background: #fff; }

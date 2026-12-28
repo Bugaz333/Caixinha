@@ -103,7 +103,7 @@ function Home({ userId }) {
       {tab === 'goals'
         ? <Goals categories={data.categories} household={data.household.id} home={data.household} code={data.household.invite_code} members={data.members} onChange={reload} />
         : !ready ? <p className="empty">Carregando…</p>
-        : tab === 'summary' ? <Summary period={period} categories={data.categories} items={data.items} totals={data.totals} household={data.household} />
+        : tab === 'summary' ? <Summary period={period} categories={data.categories} items={data.items} totals={data.totals} household={data.household} members={data.members} userId={userId} />
         : <History items={data.items} categories={data.categories} members={data.members} onChange={reload} />}
 
       <button className="fab" onClick={() => setAdding(true)}>Anotar</button>
