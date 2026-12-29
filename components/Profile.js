@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { supabase } from '../lib/supabase';
+import Reminder from './Reminder';
 
 export default function Profile({ members, userId, code, onChange }) {
   const me = members.find((m) => m.user_id === userId);
@@ -25,6 +26,8 @@ export default function Profile({ members, userId, code, onChange }) {
         {msg && <p role="status">{msg}</p>}
         <button className="primary">Salvar apelido</button>
       </form>
+
+      <Reminder />
 
       <h2>Conta do casal</h2>
       <div className="card">

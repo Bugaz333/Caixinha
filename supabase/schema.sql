@@ -54,7 +54,8 @@ begin
   insert into members values (auth.uid(), h, trim(p_name));
   insert into categories (household_id, name, kind) values
     (h, 'Mercado', 'gasto'), (h, 'Carro', 'gasto'), (h, 'Lazer', 'gasto'),
-    (h, 'Casa e contas', 'gasto'), (h, 'Outros', 'gasto'),
+    (h, 'Casa e contas', 'gasto'), (h, 'iFood', 'gasto'), (h, 'Imprevistos', 'gasto'),
+    (h, 'Presente', 'gasto'), (h, 'Outros', 'gasto'),
     (h, 'Reserva de emergência', 'reserva'), (h, 'Viagem', 'reserva'),
     (h, 'Salário', 'receita'), (h, 'Renda extra', 'receita');
 end $$;
